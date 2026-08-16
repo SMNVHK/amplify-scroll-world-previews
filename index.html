@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Amplify — Scroll World (previews)</title>
+  <meta name="description" content="Deux expériences scroll-scrub Amplify — previews de travail, pas encore le livrable final." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0D14;
+      --ink: #F6F3EF;
+      --soft: #A1A5B5;
+      --accent: #F67631;
+      --teal: #33C1B3;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(50% 40% at 78% 12%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%),
+        radial-gradient(42% 32% at 12% 78%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: clamp(48px, 10vh, 96px) clamp(20px, 5vw, 40px);
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 46ch;
+      color: var(--soft);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      margin: 0 0 48px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 28px 26px;
+      border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      backdrop-filter: blur(8px);
+      transition: border-color .2s, transform .2s, background .2s;
+    }
+    a.card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      transform: translateY(-2px);
+    }
+    .card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .card .go {
+      display: inline-block;
+      margin-top: 22px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 56px;
+      color: color-mix(in srgb, var(--soft) 75%, transparent);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Amplify · previews internes</p>
+    <h1>Deux expériences<br />scroll-world</h1>
+    <p class="lead">
+      Ce n’est pas le livrable final. Ce sont les deux essais déjà montés, partageables
+      pour feedback. Scroll pour piloter la caméra.
+    </p>
+    <div class="grid">
+      <a class="card" href="/v1/">
+        <span class="tag">Expérience 1 · connecteurs</span>
+        <h2>Architecture B</h2>
+        <p>Dives + vols aériens entre scènes. Caméra fluide, message encore en chantier.</p>
+        <span class="go">Ouvrir →</span>
+      </a>
+      <a class="card" href="/v3/">
+        <span class="tag">Expérience 2 · walkthrough</span>
+        <h2>Architecture A</h2>
+        <p>Vol continu avant, 6 scènes. Transitions propres, images / texte à revoir.</p>
+        <span class="go">Ouvrir →</span>
+      </a>
+    </div>
+    <footer>
+      Previews de travail Amplify Belgium — ne pas traiter comme version publique.
+    </footer>
+  </main>
+</body>
+</html>

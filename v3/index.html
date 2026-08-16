@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Amplify — Ce qui compte, c’est ce que ça change demain.</title>
+  <meta name="description" content="Des solutions utiles, intégrées au travail réel, avec l’humain au centre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Arkhip";
+      src: url("fonts/arkhip_font.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root, .sw-root {
+      --sw-bg: #0A0D14;
+      --sw-ink: #F6F3EF;
+      --sw-ink-soft: #A1A5B5;
+      --sw-accent: #F67631;
+      --sw-font-display: "Space Grotesk", sans-serif;
+      --sw-font-body: Inter, system-ui, sans-serif;
+    }
+    html, body { margin: 0; background: #0A0D14; }
+    .sw-brand { gap: 12px; }
+    .sw-brand__mark {
+      display: block; width: 30px; height: 32px; border-radius: 0; box-shadow: none;
+      background: url("assets/amplify-mark.png") center / contain no-repeat;
+    }
+    .sw-brand__name { font-family: "Arkhip", sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; }
+    .sw-nav { background: color-mix(in srgb, var(--sw-bg) 72%, transparent); border-color: color-mix(in srgb, var(--sw-ink) 12%, transparent); }
+    .sw-nav__item.is-active { color: #0A0D14; }
+    .sw-topcta { color: #0A0D14; background: var(--sw-ink); }
+    .sw-sky__glow {
+      background:
+        radial-gradient(50% 36% at 78% 18%, color-mix(in srgb, #33C1B3 14%, transparent), transparent 70%),
+        radial-gradient(40% 28% at 18% 72%, color-mix(in srgb, var(--sw-accent) 10%, transparent), transparent 72%);
+    }
+    .sw-pt { display: none; }
+    .sw-copy { width: min(46vw, 560px); }
+    .sw-copy[data-sid="amplibot-in"],
+    .sw-copy[data-sid="amplibot-out"] {
+      width: min(78vw, 1040px);
+      display: grid;
+      grid-template-columns: min(42vw, 520px) minmax(240px, 1fr);
+      column-gap: 40px;
+      align-items: center;
+    }
+    .sw-copy[data-sid="amplibot-in"] > :not(.sw-copy__cta),
+    .sw-copy[data-sid="amplibot-out"] > :not(.sw-copy__cta) { grid-column: 1; }
+    .sw-copy[data-sid="amplibot-in"] .sw-copy__cta,
+    .sw-copy[data-sid="amplibot-out"] .sw-copy__cta {
+      grid-column: 2; grid-row: 3 / span 3; margin-top: 0; align-self: center; justify-self: start;
+    }
+    .sw-copy[data-sid="amplibot-in"] .sw-btn--primary,
+    .sw-copy[data-sid="amplibot-out"] .sw-btn--primary {
+      font-size: 1.2rem; padding: 18px 34px; color: #0A0D14; background: #F67631;
+      box-shadow: 0 14px 40px color-mix(in srgb, #F67631 38%, transparent);
+    }
+    .sw-copy__eyebrow { font-family: var(--sw-font-body); font-weight: 500; letter-spacing: 0.22em; }
+    .sw-copy__title { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; font-size: clamp(1.85rem, 3.8vw, 2.85rem); }
+    .sw-copy__body { font-weight: 400; line-height: 1.6; max-width: 42ch; }
+    .sw-copy__tags li {
+      color: var(--sw-ink);
+      background: color-mix(in srgb, var(--sw-bg) 55%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 16%, transparent);
+    }
+    .sw-btn--primary { color: #0A0D14; background: var(--sw-ink); }
+    .sw-btn--ghost { color: var(--sw-ink); border-color: color-mix(in srgb, var(--sw-ink) 28%, transparent); }
+    .sw-route__label {
+      color: var(--sw-ink);
+      background: color-mix(in srgb, var(--sw-bg) 78%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 12%, transparent);
+    }
+    @media (max-width: 860px) {
+      .sw-copy__title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
+      .sw-copy[data-sid="amplibot-in"],
+      .sw-copy[data-sid="amplibot-out"] { width: auto; display: block; }
+      .sw-copy[data-sid="amplibot-in"] .sw-copy__cta,
+      .sw-copy[data-sid="amplibot-out"] .sw-copy__cta { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Amplify', href: '#top' },
+      cta: { label: 'Parlons-en', href: 'https://www.amplify-belgium.com/contact' },
+      hint: 'défiler pour avancer',
+      diveScroll: 1.5,
+      crossfade: 0.08,
+      connectors: [],
+      sections: [
+        {
+          id: 'departure',
+          label: 'Amplify',
+          still: 'assets/01-departure.webp',
+          clip: 'assets/vid/leg00.mp4',
+          accent: '#F67631',
+          scroll: 1.7,
+          linger: 0.4,
+          eyebrow: 'Amplify · No AI bullshit',
+          title: 'Ce qui compte, c’est ce que ça change demain.',
+          body: 'Des solutions utiles, intégrées au travail réel, avec l’humain au centre.',
+          tags: []
+        },
+        {
+          id: 'amplibot-in',
+          label: 'Amplibot IN',
+          still: 'assets/02-in.webp',
+          clip: 'assets/vid/leg01.mp4',
+          accent: '#F67631',
+          scroll: 1.6,
+          linger: 0.45,
+          eyebrow: 'Amplibot IN',
+          title: 'Vos appels sont traités. Votre journée continue.',
+          body: 'Rendez-vous, message, réponse ou transfert : chaque appel reçoit la bonne suite.',
+          tags: ['Rendez-vous', 'Message', 'Transfert'],
+          cta: { primary: { label: 'Voir Amplibot', href: 'https://amplibot.be' } }
+        },
+        {
+          id: 'amplibot-out',
+          label: 'Amplibot OUT',
+          still: 'assets/03-out.webp',
+          clip: 'assets/vid/leg02.mp4',
+          accent: '#F67631',
+          scroll: 1.6,
+          linger: 0.45,
+          eyebrow: 'Amplibot OUT',
+          title: 'Les relances avancent. L’humain garde les conversations qui comptent.',
+          body: 'Confirmations, rappels et suivis sont cadrés. Les situations sensibles reviennent à votre équipe.',
+          tags: ['Relances', 'Contrôle humain'],
+          cta: { primary: { label: 'Voir Amplibot', href: 'https://amplibot.be' } }
+        },
+        {
+          id: 'understand',
+          label: 'Comprendre',
+          still: 'assets/04-understand.webp',
+          clip: 'assets/vid/leg03.mp4',
+          accent: '#33C1B3',
+          scroll: 1.85,
+          linger: 0.55,
+          eyebrow: 'Sur mesure · 01',
+          title: 'D’abord, on vient comprendre le travail réel.',
+          body: 'Vos outils, vos contraintes, vos équipes. Le problème avant la solution.',
+          tags: ['Usages', 'Outils', 'Contraintes']
+        },
+        {
+          id: 'adoption',
+          label: 'Construire',
+          still: 'assets/05-adoption.webp',
+          clip: 'assets/vid/leg04.mp4',
+          accent: '#33C1B3',
+          scroll: 1.85,
+          linger: 0.55,
+          eyebrow: 'Sur mesure · 02',
+          title: 'Ensuite, on construit avec ceux qui vont l’utiliser.',
+          body: 'On teste, on intègre, on forme et on ajuste jusqu’à l’adoption.',
+          tags: ['Intégrer', 'Former', 'Adopter']
+        },
+        {
+          id: 'return',
+          label: 'La preuve',
+          still: 'assets/06-return.webp',
+          clip: 'assets/vid/leg05.mp4',
+          accent: '#33C1B3',
+          scroll: 1.9,
+          linger: 0.55,
+          eyebrow: 'Amplify Belgium',
+          title: 'Pas de promesse magique. Du travail utile, intégré et adopté.',
+          body: 'Et chez vous, qu’est-ce qui devrait mieux fonctionner demain ?',
+          tags: [],
+          cta: {
+            primary: { label: 'Parler de votre projet', href: 'https://www.amplify-belgium.com/contact' },
+            secondary: { label: 'Découvrir nos solutions', href: 'https://www.amplify-belgium.com/produits' }
+          }
+        }
+      ]
+    });
+    document.querySelectorAll('#world .sw-copy').forEach((el, i) => {
+      el.dataset.sid = ['departure', 'amplibot-in', 'amplibot-out', 'understand', 'adoption', 'return'][i] || '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Amplify — Entrez. Ici, pas d’AI bullshit.</title>
+  <meta name="description" content="Amplify conçoit des solutions numériques et des agents qui travaillent réellement dans les entreprises. Pas de poudre magique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Arkhip";
+      src: url("fonts/arkhip_font.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root, .sw-root {
+      --sw-bg: #0A0D14;
+      --sw-ink: #F6F3EF;
+      --sw-ink-soft: #A1A5B5;
+      --sw-accent: #F67631;
+      --sw-font-display: "Space Grotesk", sans-serif;
+      --sw-font-body: Inter, system-ui, sans-serif;
+    }
+
+    html, body { margin: 0; background: #0A0D14; }
+
+    /* Chrome sombre : le moteur est calé light (boutons ink + pills blanches). */
+    .sw-brand { gap: 12px; }
+    .sw-brand__mark {
+      display: block;
+      width: 30px;
+      height: 32px;
+      border-radius: 0;
+      box-shadow: none;
+      background: url("assets/amplify-mark.png") center / contain no-repeat;
+    }
+    .sw-brand__name {
+      font-family: "Arkhip", sans-serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .sw-nav {
+      background: color-mix(in srgb, var(--sw-bg) 72%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 12%, transparent);
+    }
+    .sw-nav__item.is-active { color: #0A0D14; }
+
+    .sw-topcta {
+      color: #0A0D14;
+      background: var(--sw-ink);
+    }
+    .sw-topcta:hover { background: #fff; }
+
+    .sw-sky__glow {
+      background:
+        radial-gradient(50% 36% at 78% 18%, color-mix(in srgb, #33C1B3 14%, transparent), transparent 70%),
+        radial-gradient(40% 28% at 18% 72%, color-mix(in srgb, var(--sw-accent) 10%, transparent), transparent 72%);
+    }
+    .sw-pt { display: none; }
+
+    .sw-copy { width: min(46vw, 560px); }
+
+    .sw-copy[data-sid="amplibot"] {
+      width: min(78vw, 1040px);
+      display: grid;
+      grid-template-columns: min(42vw, 520px) minmax(240px, 1fr);
+      column-gap: 40px;
+      align-items: center;
+    }
+    .sw-copy[data-sid="amplibot"] > :not(.sw-copy__cta) { grid-column: 1; }
+    .sw-copy[data-sid="amplibot"] .sw-copy__cta {
+      grid-column: 2;
+      grid-row: 3 / span 3;
+      margin-top: 0;
+      align-self: center;
+      justify-self: start;
+    }
+    .sw-copy[data-sid="amplibot"] .sw-btn--primary {
+      font-size: 1.2rem;
+      padding: 18px 34px;
+      color: #0A0D14;
+      background: #F67631;
+      box-shadow: 0 14px 40px color-mix(in srgb, #F67631 38%, transparent);
+    }
+    .sw-copy[data-sid="amplibot"] .sw-btn--primary:hover { transform: translateY(-2px); }
+    .sw-copy__eyebrow {
+      font-family: var(--sw-font-body);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+    }
+    .sw-copy__title {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+    }
+    .sw-copy__body {
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 42ch;
+    }
+    .sw-copy__tags li {
+      color: var(--sw-ink);
+      background: color-mix(in srgb, var(--sw-bg) 55%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 16%, transparent);
+    }
+    .sw-btn--primary {
+      color: #0A0D14;
+      background: var(--sw-ink);
+    }
+    .sw-btn--ghost {
+      color: var(--sw-ink);
+      border-color: color-mix(in srgb, var(--sw-ink) 28%, transparent);
+    }
+    .sw-route__label {
+      color: var(--sw-ink);
+      background: color-mix(in srgb, var(--sw-bg) 78%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 12%, transparent);
+    }
+
+    @media (max-width: 860px) {
+      .sw-copy__title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
+      .sw-copy[data-sid="amplibot"] {
+        width: auto;
+        display: block;
+      }
+      .sw-copy[data-sid="amplibot"] .sw-copy__cta { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Amplify', href: '#top' },
+      cta: { label: 'Parlons-en', href: 'https://www.amplify-belgium.com/contact' },
+      hint: 'défiler pour entrer',
+      diveScroll: 1.4,
+      connScroll: 0.8,
+      sections: [
+        {
+          id: 'fragmented',
+          label: 'Entrée',
+          still: 'assets/fragmented.webp',
+          clip: 'assets/vid/fragmented.mp4',
+          accent: '#F67631',
+          scroll: 2.15,
+          linger: 0.52,
+          eyebrow: 'Portes ouvertes',
+          title: 'Entrez. Ici, pas d’AI bullshit.',
+          body: 'Amplify conçoit des solutions numériques et des agents qui travaillent réellement dans les entreprises. Pas de poudre magique. Pas de technologie pour la technologie. Avant de proposer quoi que ce soit, nous entrons dans vos usages, vos outils et vos contraintes : le bon point de départ n’est pas l’IA, c’est votre réalité.',
+          tags: ['Solutions numériques', 'Agents', 'Votre réalité']
+        },
+        {
+          id: 'amplibot',
+          label: 'Amplibot',
+          still: 'assets/amplibot.webp',
+          clip: 'assets/vid/amplibot.mp4',
+          accent: '#F67631',
+          scroll: 2.2,
+          linger: 0.52,
+          eyebrow: 'Amplibot IN · OUT',
+          title: 'Chaque appel mérite une suite.',
+          body: 'Amplibot répond, comprend la demande et applique les règles de votre entreprise pour déclencher la bonne action — réponse, message, rendez-vous, rappel, transfert ou résumé. Côté sortant, il exécute les campagnes définies avec votre équipe : confirmations, qualification de leads ou relances, notamment dans le suivi des loyers. L’automatisation traite le répétitif. L’humain reprend les situations sensibles. Aucun appel utile ne se perd.',
+          tags: ['Entrants', 'Relances', 'Contrôle humain'],
+          cta: {
+            primary: { label: 'Voir Amplibot', href: 'https://amplibot.be' }
+          }
+        },
+        {
+          id: 'bernie',
+          label: 'Bernie',
+          still: 'assets/bernie.webp',
+          clip: 'assets/vid/bernie.mp4',
+          accent: '#33C1B3',
+          scroll: 2.15,
+          linger: 0.52,
+          eyebrow: 'Bernie',
+          title: 'Une conversation doit produire plus qu’un résumé.',
+          body: 'Bernie capte et transcrit les échanges, en comprend le contexte et les transforme selon le travail attendu. Compte rendu, décisions, actions, fiche projet, devis, audit ou diagnostic : la conversation devient un véritable livrable métier.',
+          tags: ['Compte rendu', 'Actions', 'Livrable']
+        },
+        {
+          id: 'system',
+          label: 'La maison',
+          still: 'assets/system.webp',
+          clip: 'assets/vid/system.mp4',
+          accent: '#33C1B3',
+          scroll: 2.25,
+          linger: 0.55,
+          eyebrow: 'Toute la maison',
+          title: 'L’humain donne le sens. L’agent produit du travail. La preuve décide.',
+          body: 'Des produits immédiatement utiles. Des solutions conçues sur mesure : nous concevons autour de votre entreprise, puis nous démontrons, intégrons et améliorons avec vous. Pas un outil de plus. La pièce qui manquait au système. Une seule exigence : que cela fonctionne réellement.',
+          tags: ['Produits', 'Sur-mesure', 'La preuve'],
+          cta: {
+            primary: { label: 'Venez nous parler de votre projet', href: 'https://www.amplify-belgium.com/contact' },
+            secondary: { label: 'Découvrir nos solutions', href: 'https://www.amplify-belgium.com/produits' }
+          }
+        }
+      ],
+      connectors: [
+        'assets/vid/conn1.mp4?v=fwd',
+        'assets/vid/conn_amplibot_bernie.mp4',
+        'assets/vid/conn_bernie_system.mp4'
+      ]
+    });
+    document.querySelectorAll('#world .sw-copy').forEach((el, i) => {
+      el.dataset.sid = ['fragmented', 'amplibot', 'bernie', 'system'][i] || '';
+    });
+  </script>
+</body>
+</html>
