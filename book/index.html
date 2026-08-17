@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <base href="/book/" />
+  <title>Amplify — L’IA qui travaille vraiment.</title>
+  <meta name="description" content="Amplify part des problèmes métier réels, choisit une solution existante ou construit le sur-mesure nécessaire, l’intègre avec les équipes et mesure les résultats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Arkhip";
+      src: url("fonts/arkhip_font.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root, .sw-root {
+      --sw-bg: #F7F1E5;
+      --sw-ink: #0B1F3A;
+      --sw-ink-soft: #4A5870;
+      --sw-accent: #F67631;
+      --sw-font-display: "Space Grotesk", sans-serif;
+      --sw-font-body: Inter, system-ui, sans-serif;
+    }
+
+    html, body { margin: 0; background: #F7F1E5; }
+
+    .sw-brand { gap: 12px; }
+    .sw-brand__mark {
+      display: block;
+      width: 30px;
+      height: 32px;
+      border-radius: 0;
+      box-shadow: none;
+      background: url("assets/amplify-mark.png") center / contain no-repeat;
+    }
+    .sw-brand__name {
+      font-family: "Arkhip", sans-serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: #0B1F3A;
+    }
+
+    .sw-nav {
+      background: color-mix(in srgb, var(--sw-bg) 78%, transparent);
+      border-color: color-mix(in srgb, var(--sw-ink) 10%, transparent);
+    }
+    .sw-nav__item.is-active { color: #F7F1E5; }
+
+    .sw-topcta {
+      color: #F7F1E5;
+      background: #0B1F3A;
+    }
+    .sw-topcta:hover { background: #163056; }
+
+    .sw-pt { display: none; }
+
+    .sw-copylayer::before {
+      background: linear-gradient(
+        90deg,
+        #F7F1E5 0%,
+        color-mix(in srgb, #F7F1E5 88%, transparent) 34%,
+        color-mix(in srgb, #F7F1E5 42%, transparent) 62%,
+        transparent 100%
+      );
+    }
+
+    .sw-copy { width: min(46vw, 560px); }
+    .sw-copy__eyebrow {
+      font-family: var(--sw-font-body);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+    }
+    .sw-copy__title {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      text-shadow: 0 2px 20px color-mix(in srgb, #F7F1E5 80%, transparent);
+    }
+    .sw-copy__body {
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 42ch;
+    }
+    .sw-copy__tags li {
+      color: #0B1F3A;
+      background: color-mix(in srgb, #F7F1E5 70%, transparent);
+      border-color: color-mix(in srgb, #0B1F3A 14%, transparent);
+    }
+
+    .sw-btn--primary { color: #F7F1E5; background: #0B1F3A; }
+    .sw-btn--primary:hover { background: #163056; }
+    .sw-btn--ghost {
+      color: #0B1F3A;
+      border-color: color-mix(in srgb, #0B1F3A 28%, transparent);
+    }
+
+    .sw-route__label {
+      color: #0B1F3A;
+      background: color-mix(in srgb, #F7F1E5 86%, transparent);
+      border-color: color-mix(in srgb, #0B1F3A 10%, transparent);
+    }
+
+    @media (max-width: 860px) {
+      .sw-copylayer::before {
+        background: linear-gradient(
+          0deg,
+          #F7F1E5 8%,
+          color-mix(in srgb, #F7F1E5 72%, transparent) 46%,
+          transparent 100%
+        );
+      }
+      .sw-copy__title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Amplify', href: '#top' },
+      cta: { label: 'Parlons-en', href: 'https://www.amplify-belgium.com/contact' },
+      hint: 'Faites défiler pour entrer',
+      diveScroll: 1.72,
+      connScroll: 0.94,
+      crossfade: 0.10,
+      nav: true,
+      atmosphere: false,
+      sections: [
+        {
+          id: 'amplify',
+          label: 'Amplify',
+          still: 'assets/stills/01-le-monde.webp',
+          clip: 'assets/vid/dive-01.mp4?v=seedance',
+          accent: '#F67631',
+          scroll: 1.82,
+          linger: 0.38,
+          eyebrow: 'AMPLIFY BELGIUM',
+          title: 'L’IA qui travaille vraiment.',
+          body: 'Des solutions concrètes pour aider les PME à gagner du temps, réduire les erreurs et avancer.',
+          tags: []
+        },
+        {
+          id: 'realite',
+          label: 'Votre réalité',
+          still: 'assets/stills/02-la-realite.webp',
+          clip: 'assets/vid/dive-02.mp4?v=seedance',
+          accent: '#F67631',
+          scroll: 1.74,
+          linger: 0.48,
+          eyebrow: 'COMPRENDRE AVANT D’AGIR',
+          title: 'On part de votre réalité.',
+          body: 'Vos métiers, vos outils et vos équipes déterminent ce qu’il faut améliorer.',
+          tags: ['Diagnostic', 'Métier', 'Priorités']
+        },
+        {
+          id: 'solution',
+          label: 'La bonne solution',
+          still: 'assets/stills/03-la-solution.webp',
+          clip: 'assets/vid/dive-03.mp4?v=seedance',
+          accent: '#F67631',
+          scroll: 1.90,
+          linger: 0.54,
+          eyebrow: 'LA BONNE RÉPONSE',
+          title: 'La solution qui vous convient.',
+          body: 'Une solution Amplify existante ou du sur-mesure, selon ce qui crée le plus de valeur.',
+          tags: ['Solutions Amplify', 'Sur mesure', 'Sprint']
+        },
+        {
+          id: 'production',
+          label: 'Mise en production',
+          still: 'assets/stills/04-la-production.webp',
+          clip: 'assets/vid/dive-04.mp4?v=seedance',
+          accent: '#F67631',
+          scroll: 1.84,
+          linger: 0.50,
+          eyebrow: 'DU TEST AU TERRAIN',
+          title: 'On la met en production.',
+          body: 'Intégrée, sécurisée et adoptée par vos équipes, avec un accompagnement jusqu’au résultat.',
+          tags: ['Intégration', 'Sécurité', 'Adoption']
+        },
+        {
+          id: 'resultats',
+          label: 'Les résultats',
+          still: 'assets/stills/05-les-resultats.webp',
+          clip: 'assets/vid/dive-05.mp4?v=seedance',
+          accent: '#F67631',
+          scroll: 2.08,
+          linger: 0.56,
+          eyebrow: 'L’ENGAGEMENT AMPLIFY',
+          title: 'Des résultats. Pas des promesses.',
+          body: 'Temps gagné, erreurs réduites, service amélioré : l’impact se mesure dans votre quotidien.',
+          tags: ['Temps gagné', 'Erreurs réduites', 'Performance'],
+          cta: {
+            primary: { label: 'Parlons de votre entreprise', href: 'https://www.amplify-belgium.com/contact' },
+            secondary: { label: 'Découvrir nos solutions', href: 'https://www.amplify-belgium.com/produits' }
+          }
+        }
+      ],
+      connectors: [
+        'assets/vid/connector-01.mp4?v=seedance',
+        'assets/vid/connector-02.mp4?v=seedance',
+        'assets/vid/connector-03.mp4?v=seedance',
+        'assets/vid/connector-04.mp4?v=seedance'
+      ]
+    });
+  </script>
+</body>
+</html>
