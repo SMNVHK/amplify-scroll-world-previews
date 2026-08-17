@@ -1,6 +1,6 @@
-# Amplify Scroll World — previews
+# Amplify Belgium — previews
 
-Deux expériences scroll-scrub partageables (pas le livrable final).
+Expériences Amplify partageables (pas le livrable final).
 
 | Route | Contenu |
 |---|---|

@@ -1,5 +1,5 @@
 /* ============================================================================
-   scroll-world — portable scroll-scrubbed camera-flight engine
+   camera-flight engine
    ----------------------------------------------------------------------------
    Framework-agnostic. Vanilla JS, zero dependencies. It builds its own DOM and
    injects its own (namespaced) CSS into a container you give it, so it drops into
@@ -7,7 +7,7 @@
    rendered page, anything.
 
    USAGE
-     mountScrollWorld(document.getElementById('world'), {
+     initExperience(document.getElementById('world'), {
        brand: { name: 'Pearl & Co.', href: '#top' },
        diveScroll: 1.3,   // viewport-heights of scroll per dive clip
        connScroll: 0.9,   // ...per connector clip
@@ -63,7 +63,7 @@
    NOT depend on HTTP byte-range support.
    ========================================================================== */
 
-function mountScrollWorld(container, config) {
+function initExperience(container, config) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Phone detection. `coarse` is captured once (input type doesn't change mid-session);
   // the ≤860px query is read live via isMobile() so a desktop resize/DevTools toggle
@@ -444,5 +444,5 @@ function injectCSS() {
 }
 
 // Expose for module + global use.
-if (typeof module !== 'undefined' && module.exports) module.exports = { mountScrollWorld };
-if (typeof window !== 'undefined') window.mountScrollWorld = mountScrollWorld;
+if (typeof module !== 'undefined' && module.exports) module.exports = { initExperience };
+if (typeof window !== 'undefined') window.initExperience = initExperience;
