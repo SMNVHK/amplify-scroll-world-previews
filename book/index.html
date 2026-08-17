@@ -80,19 +80,73 @@
       font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      font-size: clamp(2.05rem, 4.2vw, 3.15rem);
       text-shadow: 0 2px 20px color-mix(in srgb, #F7F1E5 80%, transparent);
     }
     .sw-copy__body {
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.6;
       max-width: 42ch;
-    }
-    .sw-copy__tags li {
       color: #0B1F3A;
-      background: color-mix(in srgb, #F7F1E5 70%, transparent);
-      border-color: color-mix(in srgb, #0B1F3A 14%, transparent);
     }
+
+    .sw-copy__tags { display: none; }
+
+    .sw-plates {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .sw-plate {
+      position: absolute;
+      right: clamp(236px, 24vw, 320px);
+      top: 54%;
+      width: min(30vw, 360px);
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: opacity 0.85s ease;
+      padding: 22px 24px 24px;
+      background: #F7F1E5;
+      border: 1px solid color-mix(in srgb, #0B1F3A 10%, transparent);
+      box-shadow:
+        0 18px 40px color-mix(in srgb, #0B1F3A 14%, transparent),
+        inset 0 1px 0 color-mix(in srgb, #fff 65%, transparent);
+    }
+    .sw-plate::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22px;
+      width: 44px;
+      height: 4px;
+      background: #F67631;
+    }
+    .sw-plate__kicker {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F67631;
+    }
+    .sw-plate__lead {
+      margin: 10px 0 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0B1F3A;
+    }
+    .sw-plate__body {
+      margin: 12px 0 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #4A5870;
+    }
+    .sw-plate-inline { display: none; }
 
     .sw-btn--primary { color: #F7F1E5; background: #0B1F3A; }
     .sw-btn--primary:hover { background: #163056; }
@@ -116,7 +170,19 @@
           transparent 100%
         );
       }
-      .sw-copy__title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
+      .sw-copy__title { font-size: clamp(1.85rem, 7vw, 2.45rem); }
+      .sw-plates { display: none; }
+      .sw-plate-inline {
+        display: block;
+        margin-top: 16px;
+        padding: 14px 16px 16px;
+        background: color-mix(in srgb, #F7F1E5 88%, #fff);
+        border: 1px solid color-mix(in srgb, #0B1F3A 10%, transparent);
+        border-top: 3px solid #F67631;
+      }
+      .sw-plate-inline .sw-plate__kicker { margin-top: 0; }
+      .sw-plate-inline .sw-plate__lead { font-size: 1.15rem; }
+      .sw-plate-inline .sw-plate__body { font-size: 0.95rem; }
     }
   </style>
 </head>
@@ -142,8 +208,8 @@
           still: 'assets/stills/01-le-monde.webp',
           clip: 'assets/vid/dive-01.mp4?v=seedance',
           accent: '#F67631',
-          scroll: 1.82,
-          linger: 0.38,
+          scroll: 2.15,
+          linger: 0.52,
           eyebrow: 'AMPLIFY BELGIUM',
           title: 'L’IA qui travaille vraiment.',
           body: 'Des solutions concrètes pour aider les PME à gagner du temps, réduire les erreurs et avancer.',
@@ -155,8 +221,8 @@
           still: 'assets/stills/02-la-realite.webp',
           clip: 'assets/vid/dive-02.mp4?v=seedance',
           accent: '#F67631',
-          scroll: 1.74,
-          linger: 0.48,
+          scroll: 2.10,
+          linger: 0.56,
           eyebrow: 'COMPRENDRE AVANT D’AGIR',
           title: 'On part de votre réalité.',
           body: 'Vos métiers, vos outils et vos équipes déterminent ce qu’il faut améliorer.',
@@ -168,8 +234,8 @@
           still: 'assets/stills/03-la-solution.webp',
           clip: 'assets/vid/dive-03.mp4?v=seedance',
           accent: '#F67631',
-          scroll: 1.90,
-          linger: 0.54,
+          scroll: 2.20,
+          linger: 0.58,
           eyebrow: 'LA BONNE RÉPONSE',
           title: 'La solution qui vous convient.',
           body: 'Une solution Amplify existante ou du sur-mesure, selon ce qui crée le plus de valeur.',
@@ -181,8 +247,8 @@
           still: 'assets/stills/04-la-production.webp',
           clip: 'assets/vid/dive-04.mp4?v=seedance',
           accent: '#F67631',
-          scroll: 1.84,
-          linger: 0.50,
+          scroll: 2.16,
+          linger: 0.56,
           eyebrow: 'DU TEST AU TERRAIN',
           title: 'On la met en production.',
           body: 'Intégrée, sécurisée et adoptée par vos équipes, avec un accompagnement jusqu’au résultat.',
@@ -194,8 +260,8 @@
           still: 'assets/stills/05-les-resultats.webp',
           clip: 'assets/vid/dive-05.mp4?v=seedance',
           accent: '#F67631',
-          scroll: 2.08,
-          linger: 0.56,
+          scroll: 2.28,
+          linger: 0.58,
           eyebrow: 'L’ENGAGEMENT AMPLIFY',
           title: 'Des résultats. Pas des promesses.',
           body: 'Temps gagné, erreurs réduites, service amélioré : l’impact se mesure dans votre quotidien.',
@@ -213,6 +279,86 @@
         'assets/vid/connector-04.mp4?v=seedance'
       ]
     });
+
+    (function mountScenePlates(root) {
+      const copies = root.querySelectorAll('.sw-copy');
+      if (!copies.length) return;
+
+      const plates = [
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Des solutions concrètes. Pas du jargon.',
+          body: 'Gagner du temps, réduire les erreurs, avancer. L’IA travaille dans l’entreprise — elle ne remplace pas vos équipes.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'On commence par ce qui vous charge déjà.',
+          body: 'Manque de temps, surcharge, peu ou pas d’IT interne. Vos métiers, vos outils et vos équipes décident de ce qu’il faut améliorer.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Existant, ou sur-mesure.',
+          body: 'Une solution Amplify déjà prête si elle crée de la valeur. Du sur-mesure si rien n’existe. Un sprint pour voir le changement avant d’industrialiser.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Ça s’intègre chez vous.',
+          body: 'On transforme vos processus sans désorganiser vos équipes. Intégrée, sécurisée, adoptée — avec un accompagnement jusqu’au résultat.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'L’impact se mesure dans le quotidien.',
+          body: 'Temps gagné, erreurs réduites, service amélioré. Pas une promesse de plus : un résultat visible dans le travail de demain.'
+        }
+      ];
+
+      function plateHTML(plate) {
+        return (
+          '<span class="sw-plate__kicker">' + plate.kicker + '</span>' +
+          '<p class="sw-plate__lead">' + plate.lead + '</p>' +
+          '<p class="sw-plate__body">' + plate.body + '</p>'
+        );
+      }
+
+      const layer = document.createElement('div');
+      layer.className = 'sw-plates';
+      layer.setAttribute('aria-hidden', 'true');
+
+      const nodes = plates.map(function (plate, i) {
+        const el = document.createElement('article');
+        el.className = 'sw-plate';
+        el.innerHTML = plateHTML(plate);
+        layer.appendChild(el);
+
+        const inline = document.createElement('div');
+        inline.className = 'sw-plate-inline';
+        inline.innerHTML = plateHTML(plate);
+        const cta = copies[i].querySelector('.sw-copy__cta');
+        if (cta) copies[i].insertBefore(inline, cta);
+        else copies[i].appendChild(inline);
+
+        return el;
+      });
+
+      root.appendChild(layer);
+
+      var introReady = false;
+      var plateOn = plates.map(function () { return false; });
+      setTimeout(function () { introReady = true; }, 700);
+
+      function sync() {
+        copies.forEach(function (copy, i) {
+          const op = parseFloat(copy.style.opacity || '0');
+          if (op >= 0.48) plateOn[i] = true;
+          if (op <= 0.16) plateOn[i] = false;
+          var plateOp = plateOn[i] ? 1 : 0;
+          if (i === 0 && !introReady) plateOp = 0;
+          nodes[i].style.opacity = String(plateOp);
+        });
+        requestAnimationFrame(sync);
+      }
+      requestAnimationFrame(sync);
+    })(document.getElementById('world'));
   </script>
 </body>
 </html>

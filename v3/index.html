@@ -76,12 +76,69 @@
       background: color-mix(in srgb, var(--sw-bg) 78%, transparent);
       border-color: color-mix(in srgb, var(--sw-ink) 12%, transparent);
     }
+
+    .sw-plates {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .sw-plate {
+      position: absolute;
+      right: clamp(236px, 24vw, 320px);
+      top: 54%;
+      width: min(30vw, 360px);
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: opacity 0.85s ease;
+      padding: 0 0 0 20px;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid var(--sw-accent);
+    }
+    .sw-plate.is-aside { visibility: hidden; }
+    .sw-plate__kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sw-accent);
+    }
+    .sw-plate__lead {
+      margin: 10px 0 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #F6F3EF;
+      text-shadow: 0 2px 24px #0A0D14, 0 1px 8px #0A0D14;
+    }
+    .sw-plate__body {
+      margin: 12px 0 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #A1A5B5;
+      text-shadow: 0 2px 18px #0A0D14;
+    }
+    .sw-plate-inline { display: none; }
+
     @media (max-width: 860px) {
       .sw-copy__title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
       .sw-copy[data-sid="amplibot-in"],
       .sw-copy[data-sid="amplibot-out"] { width: auto; display: block; }
       .sw-copy[data-sid="amplibot-in"] .sw-copy__cta,
       .sw-copy[data-sid="amplibot-out"] .sw-copy__cta { margin-top: 20px; }
+      .sw-plates { display: none; }
+      .sw-plate-inline {
+        display: block;
+        margin-top: 16px;
+        padding: 0 0 0 16px;
+        border-left: 2px solid var(--sw-accent);
+      }
+      .sw-plate-inline .sw-plate__lead { font-size: 1.15rem; }
+      .sw-plate-inline .sw-plate__body { font-size: 0.95rem; }
     }
   </style>
 </head>
@@ -105,7 +162,7 @@
           clip: 'assets/vid/leg00.mp4',
           accent: '#F67631',
           scroll: 1.7,
-          linger: 0.4,
+          linger: 0.5,
           eyebrow: 'Amplify · No AI bullshit',
           title: 'Ce qui compte, c’est ce que ça change demain.',
           body: 'Des solutions utiles, intégrées au travail réel, avec l’humain au centre.',
@@ -187,6 +244,93 @@
     document.querySelectorAll('#world .sw-copy').forEach((el, i) => {
       el.dataset.sid = ['departure', 'amplibot-in', 'amplibot-out', 'understand', 'adoption', 'return'][i] || '';
     });
+
+    (function mountScenePlates(root) {
+      const copies = root.querySelectorAll('.sw-copy');
+      if (!copies.length) return;
+
+      const plates = [
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Des solutions utiles. Pas du jargon.',
+          body: 'Intégrées au travail réel, avec l’humain au centre.'
+        },
+        {
+          aside: true,
+          kicker: 'Ce que ça change demain',
+          lead: 'Chaque appel reçoit une suite.',
+          body: 'Rendez-vous, message, réponse ou transfert — votre journée continue.'
+        },
+        {
+          aside: true,
+          kicker: 'Ce que ça change demain',
+          lead: 'Les relances avancent toutes seules.',
+          body: 'Confirmations et suivis sont cadrés. Les conversations sensibles restent humaines.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Le problème avant la solution.',
+          body: 'On vient voir vos outils, vos contraintes et vos équipes. Pas l’inverse.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Construit avec ceux qui l’utilisent.',
+          body: 'On teste, on intègre, on forme et on ajuste jusqu’à l’adoption.'
+        },
+        {
+          kicker: 'Ce que ça change demain',
+          lead: 'Du travail utile, intégré et adopté.',
+          body: 'Chez vous, qu’est-ce qui devrait mieux fonctionner demain ?'
+        }
+      ];
+
+      function plateHTML(plate) {
+        return (
+          '<span class="sw-plate__kicker">' + plate.kicker + '</span>' +
+          '<p class="sw-plate__lead">' + plate.lead + '</p>' +
+          '<p class="sw-plate__body">' + plate.body + '</p>'
+        );
+      }
+
+      const layer = document.createElement('div');
+      layer.className = 'sw-plates';
+      layer.setAttribute('aria-hidden', 'true');
+
+      const nodes = plates.map(function (plate, i) {
+        const el = document.createElement('article');
+        el.className = plate.aside ? 'sw-plate is-aside' : 'sw-plate';
+        el.innerHTML = plateHTML(plate);
+        layer.appendChild(el);
+
+        const inline = document.createElement('div');
+        inline.className = 'sw-plate-inline';
+        inline.innerHTML = plateHTML(plate);
+        const cta = copies[i].querySelector('.sw-copy__cta');
+        if (cta) copies[i].insertBefore(inline, cta);
+        else copies[i].appendChild(inline);
+
+        return el;
+      });
+
+      root.appendChild(layer);
+
+      var introReady = false;
+      var plateOn = plates.map(function () { return false; });
+      setTimeout(function () { introReady = true; }, 700);
+
+      function sync() {
+        copies.forEach(function (copy, i) {
+          const op = parseFloat(copy.style.opacity || '0');
+          if (op >= 0.48) plateOn[i] = true;
+          if (op <= 0.16) plateOn[i] = false;
+          var plateOp = plateOn[i] ? 1 : 0;
+          if (i === 0 && !introReady) plateOp = 0;
+          nodes[i].style.opacity = String(plateOp);
+        });
+        requestAnimationFrame(sync);
+      }
+      requestAnimationFrame(sync);
+    })(document.getElementById('world'));
   </script>
 </body>
 </html>
